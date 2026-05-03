@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kamron Adizov | Backend &amp; Full Stack Developer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-container-highest": "#333539",
+                "inverse-primary": "#124af0",
+                "secondary-container": "#571bc1",
+                "surface-variant": "#333539",
+                "primary-fixed-dim": "#b8c3ff",
+                "on-error": "#690005",
+                "tertiary-container": "#00788c",
+                "surface-container-lowest": "#0c0e12",
+                "outline-variant": "#434656",
+                "primary-container": "#2e5bff",
+                "surface-container": "#1e2024",
+                "primary": "#b8c3ff",
+                "tertiary-fixed-dim": "#4cd7f6",
+                "on-secondary-fixed": "#23005c",
+                "on-tertiary-container": "#d7f6ff",
+                "surface-bright": "#37393e",
+                "surface": "#111318",
+                "surface-dim": "#111318",
+                "on-secondary": "#3c0091",
+                "on-tertiary-fixed-variant": "#004e5c",
+                "secondary-fixed": "#e9ddff",
+                "on-background": "#e2e2e8",
+                "on-secondary-fixed-variant": "#5516be",
+                "inverse-surface": "#e2e2e8",
+                "on-surface-variant": "#c4c5d9",
+                "tertiary-fixed": "#acedff",
+                "secondary": "#d0bcff",
+                "on-surface": "#e2e2e8",
+                "error-container": "#93000a",
+                "on-primary-container": "#efefff",
+                "outline": "#8e90a2",
+                "on-tertiary-fixed": "#001f26",
+                "surface-tint": "#b8c3ff",
+                "surface-container-low": "#1a1c20",
+                "error": "#ffb4ab",
+                "tertiary": "#4cd7f6",
+                "inverse-on-surface": "#2f3035",
+                "on-primary-fixed-variant": "#0035be",
+                "background": "#111318",
+                "surface-container-high": "#282a2e",
+                "primary-fixed": "#dde1ff",
+                "on-error-container": "#ffdad6",
+                "on-primary-fixed": "#001356",
+                "on-primary": "#002388",
+                "on-secondary-container": "#c4abff",
+                "on-tertiary": "#003640",
+                "secondary-fixed-dim": "#d0bcff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "stack-md": "16px",
+                "gutter": "24px",
+                "section-padding": "120px",
+                "unit": "4px",
+                "container-max": "1200px",
+                "stack-sm": "8px",
+                "stack-lg": "32px"
+            },
+            "fontFamily": {
+                "h2": ["Inter"],
+                "display-xl": ["Inter"],
+                "h1": ["Inter"],
+                "body-lg": ["Inter"],
+                "code-label": ["Space Grotesk"],
+                "caption": ["Inter"],
+                "body-md": ["Inter"]
+            },
+            "fontSize": {
+                "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "code-label": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { background-color: #0A0C10; color: #e2e2e8; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(184, 195, 255, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .glow-overlay {
+            background: radial-gradient(circle at center, rgba(184, 195, 255, 0.08) 0%, transparent 70%);
+        }
+        .terminal-glow {
+            box-shadow: inset 0 0 20px rgba(184, 195, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .profile-photo-wrapper {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #b8c3ff 0%, #d0bcff 50%, #4cd7f6 100%);
+            box-shadow: 0 0 40px rgba(184, 195, 255, 0.45), 0 0 80px rgba(184, 195, 255, 0.2), 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+        .profile-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .profile-photo-wrapper {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<!-- Cursor glow element -->
+<div class="cursor-glow" id="cursorGlow"></div>
+<body class="font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-zinc-950/70 backdrop-blur-xl border-b border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-8 h-20">
+<div class="text-xl font-bold tracking-tighter text-zinc-100">Kamron Adizov</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-inter text-sm tracking-wide uppercase font-medium text-zinc-400 hover:text-zinc-100 transition-all duration-300" href="#about">About</a>
+<a class="font-inter text-sm tracking-wide uppercase font-medium text-zinc-400 hover:text-zinc-100 transition-all duration-300" href="#skills">Skills</a>
+<a class="font-inter text-sm tracking-wide uppercase font-medium text-zinc-400 hover:text-zinc-100 transition-all duration-300" href="#experience">Experience</a>
+<a class="font-inter text-sm tracking-wide uppercase font-medium text-zinc-400 hover:text-zinc-100 transition-all duration-300" href="#projects">Projects</a>
+<a class="font-inter text-sm tracking-wide uppercase font-medium text-zinc-400 hover:text-zinc-100 transition-all duration-300" href="#contact">Contact</a>
+<a href="Resume_AZ.pdf" download class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-lg font-inter text-sm font-semibold active:scale-95 transition-transform inline-block">Resume</a>
+</div>
+</div>
+</nav>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 px-8 max-w-7xl mx-auto min-h-[921px] flex flex-col lg:flex-row items-center gap-16">
+<div class="flex-1 space-y-8 animate-fade-in-left">
+<div class="space-y-4">
+<span class="inline-block px-4 py-1.5 rounded-full bg-secondary-container/20 text-secondary border border-secondary-container/30 text-caption font-code-label uppercase tracking-widest">Available for Remote Projects</span>
+<h1 class="font-display-xl text-display-xl text-on-surface">Kamron Adizov</h1>
+<p class="shimmer-text font-h2 text-h2"><span id="typing-text">Backend / Full Stack Developer</span><span class="animate-pulse text-primary">|</span></p>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        I build scalable backend systems, automation tools, Telegram bots, CRM platforms, and web applications that solve real business problems.
+                    </p>
+<div class="flex flex-wrap gap-3 text-caption font-code-label text-tertiary">
+<span>Python</span> • <span>FastAPI</span> • <span>Flask</span> • <span>Telegram Bots</span> • <span>CRM Systems</span> • <span>API Integrations</span> • <span>Automation</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-4">
+<a href="Resume_AZ.pdf" download class="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold hover:shadow-[0_0_30px_rgba(184,195,255,0.6)] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">download</span> Download Resume
+                    </a>
+<a href="https://t.me/aaa17070" target="_blank" rel="noopener noreferrer" class="px-8 py-4 glass-card rounded-xl font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">send</span> Telegram
+                    </a>
+<a href="https://kwork.ru/user/adizovkamrom" target="_blank" rel="noopener noreferrer" class="px-8 py-4 text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2 underline underline-offset-8">
+                        Kwork Profile
+                    </a>
+</div>
+</div>
+<!-- Terminal Block -->
+<div class="flex-1 w-full lg:max-w-xl">
+<div class="bg-[#050505] rounded-xl border border-white/10 overflow-hidden terminal-glow shadow-2xl">
+<div class="bg-surface-container-high px-4 py-3 flex gap-2 border-b border-white/5">
+<div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+<div class="ml-4 text-caption font-code-label text-zinc-500">bash — portfolio.py</div>
+</div>
+<div class="p-6 font-code-label text-sm leading-relaxed space-y-2">
+<div class="flex gap-3">
+<span class="text-zinc-600">01</span>
+<span class="text-blue-400">class</span> <span class="text-yellow-200">Developer</span>:
+                        </div>
+<div class="flex gap-3">
+<span class="text-zinc-600">02</span>
+<span class="ml-4 text-blue-400">def</span> <span class="text-yellow-200">__init__</span>(self):
+                        </div>
+<div class="flex gap-3">
+<span class="text-zinc-600">03</span>
+<span class="ml-8 text-on-surface">self.name = </span> <span class="text-green-400">"Kamron Adizov"</span>
+</div>
+<div class="flex gap-3 text-cyan-400/80 italic">
+<span class="text-zinc-600">04</span>
+<span class="ml-8"># Initiating high-performance systems...</span>
+</div>
+<div class="flex gap-3">
+<span class="text-zinc-600">05</span>
+<span class="ml-8 text-on-surface">self.tasks = [</span>
+</div>
+<div class="flex gap-3">
+<span class="text-zinc-600">06</span>
+<span class="ml-12 text-green-400">"building APIs"</span>,
+                        </div>
+<div class="flex gap-3">
+<span class="text-zinc-600">07</span>
+<span class="ml-12 text-green-400">"designing systems"</span>,
+                        </div>
+<div class="flex gap-3">
+<span class="text-zinc-600">08</span>
+<span class="ml-12 text-green-400">"automating workflows"</span>
+</div>
+<div class="flex gap-3">
+<span class="text-zinc-600">09</span>
+<span class="ml-8 text-on-surface">]</span>
+</div>
+<div class="flex gap-3 animate-pulse">
+<span class="text-zinc-600">10</span>
+<span class="ml-8 text-primary">_</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-[120px] px-8 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center" id="about">
+<div class="relative flex items-center justify-center py-8">
+<div class="absolute w-80 h-80 bg-gradient-to-tr from-primary/25 to-secondary/25 rounded-full blur-3xl opacity-40"></div>
+<div class="profile-photo-wrapper">
+<img src="img.png" alt="Kamron Adizov — Backend Developer"/>
+</div>
+</div>
+<div class="space-y-8">
+<h2 class="font-h1 text-h1 text-on-surface">Precision Engineered <span class="text-primary">Solutions</span></h2>
+<div class="space-y-4 text-body-lg text-on-surface-variant leading-relaxed">
+<p>With over 3 years of hands-on experience and a track record of 200+ successful freelance projects, I specialize in architecting the "unseen" engines that drive modern businesses.</p>
+<p>My focus is on reliability and scale. Whether it's a high-frequency Telegram bot, a complex CRM system, or seamless third-party API integrations, I ensure the backend is robust, secure, and optimized for peak performance.</p>
+<p>I don't just write code; I design business solutions that reduce overhead and automate manual labor, allowing organizations to focus on growth while the technology handles the heavy lifting.</p>
+</div>
+<div class="grid grid-cols-2 gap-6 stats-grid">
+<div class="p-6 glass-card rounded-2xl">
+<div class="text-h1 font-display-xl text-primary mb-1" data-count="3" data-suffix="+">3+</div>
+<div class="text-caption font-code-label text-zinc-500 uppercase tracking-widest">Years Experience</div>
+</div>
+<div class="p-6 glass-card rounded-2xl">
+<div class="text-h1 font-display-xl text-tertiary mb-1" data-count="200" data-suffix="+">200+</div>
+<div class="text-caption font-code-label text-zinc-500 uppercase tracking-widest">Projects Completed</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Grid -->
+<section class="py-[120px] px-8 max-w-7xl mx-auto" id="skills">
+<div class="text-center mb-20 space-y-4 reveal">
+<h2 class="font-h1 text-h1">Technical <span class="text-secondary">Arsenal</span></h2>
+<p class="text-zinc-500 font-body-lg max-w-2xl mx-auto">Specialized tools for building robust architectural foundations.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="p-8 glass-card rounded-2xl space-y-6 reveal stagger-1">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">terminal</span>
+</div>
+<h3 class="font-h2 text-h2">Backend</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Python</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">FastAPI</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Flask</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Django</span>
+</div>
+</div>
+<div class="p-8 glass-card rounded-2xl space-y-6 reveal stagger-2">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-size: 32px;">database</span>
+</div>
+<h3 class="font-h2 text-h2">Databases</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">PostgreSQL</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">MongoDB</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Redis</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">SQLite</span>
+</div>
+</div>
+<div class="p-8 glass-card rounded-2xl space-y-6 reveal stagger-3">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-size: 32px;">smart_toy</span>
+</div>
+<h3 class="font-h2 text-h2">Automation</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Telegram Bot API</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Aiogram</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Selenium</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Web Scraping</span>
+</div>
+</div>
+<div class="p-8 glass-card rounded-2xl space-y-6 reveal stagger-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">web</span>
+</div>
+<h3 class="font-h2 text-h2">Frontend</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">React</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Next.js</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Tailwind CSS</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">TypeScript</span>
+</div>
+</div>
+<div class="p-8 glass-card rounded-2xl space-y-6 reveal stagger-5">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-size: 32px;">integration_instructions</span>
+</div>
+<h3 class="font-h2 text-h2">Integrations</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Stripe/Payment</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">CRM APIs</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">AI Engines</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Google Workspace</span>
+</div>
+</div>
+<div class="p-8 glass-card rounded-2xl space-y-6 reveal stagger-6">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-size: 32px;">cloud_upload</span>
+</div>
+<h3 class="font-h2 text-h2">Deployment</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Docker</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">CI/CD</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">Nginx</span>
+<span class="px-3 py-1 bg-surface-container rounded text-caption font-code-label text-on-surface-variant">VPS/Cloud</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="py-[120px] px-8 bg-surface-container-low/50" id="experience">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="space-y-4">
+<h2 class="font-h1 text-h1">Professional <span class="text-primary">Journey</span></h2>
+<p class="text-zinc-500 font-body-lg max-w-xl">Proven track record of building production-ready systems for international clients.</p>
+</div>
+<div class="px-6 py-3 glass-card rounded-full flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center text-[10px] font-bold">K</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-secondary/20 flex items-center justify-center text-[10px] font-bold">T</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-tertiary/20 flex items-center justify-center text-[10px] font-bold">W</div>
+</div>
+<span class="text-caption font-code-label text-on-surface-variant">Trusted by 200+ clients worldwide</span>
+</div>
+</div>
+<div class="relative border-l border-white/10 ml-4 pl-8 space-y-16">
+<div class="relative">
+<div class="absolute -left-[41px] top-0 w-5 h-5 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<div class="space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<h3 class="font-h2 text-h2">Freelance Backend / Full Stack Developer</h3>
+<span class="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-caption font-code-label border border-primary/20">2022 — Present</span>
+</div>
+<p class="text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+                                Lead end-to-end development of complex backend architectures and automated business systems. Specialized in creating highly responsive Telegram WebApps and robust CRM integrations for logistics and real estate sectors.
+                            </p>
+<ul class="space-y-3">
+<li class="flex items-start gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check_circle</span>
+<span>Successfully delivered 200+ individual projects with high client satisfaction ratings.</span>
+</li>
+<li class="flex items-start gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check_circle</span>
+<span>Engineered specialized CRM systems that reduced order processing time by 40% for delivery startups.</span>
+</li>
+<li class="flex items-start gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check_circle</span>
+<span>Developed AI-powered automation scripts saving clients an average of 15+ manual hours per week.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Bento Grid -->
+<section class="py-[120px] px-8 max-w-7xl mx-auto" id="projects">
+<div class="text-center mb-20 space-y-4 reveal">
+<h2 class="font-h1 text-h1">Featured <span class="text-tertiary">Creations</span></h2>
+<p class="text-zinc-500 font-body-lg max-w-2xl mx-auto">A selection of high-impact systems designed for performance and scale.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[300px]">
+<!-- CRM Delivery -->
+<div class="md:col-span-8 glass-card rounded-2xl overflow-hidden flex flex-col group reveal stagger-1">
+<div class="p-8 space-y-4 flex-1">
+<div class="flex justify-between items-start">
+<div class="space-y-2">
+<span class="text-caption font-code-label text-primary uppercase tracking-widest">Enterprise Solution</span>
+<h3 class="text-h2 font-h2">Delivery Logistics CRM</h3>
+</div>
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-primary transition-colors">arrow_outward</span>
+</div>
+<p class="text-on-surface-variant max-w-md">Full-cycle order management system with real-time courier tracking, automated invoicing, and multi-channel notification support.</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-white/5 rounded text-[10px] font-code-label">Python</span>
+<span class="px-3 py-1 bg-white/5 rounded text-[10px] font-code-label">FastAPI</span>
+<span class="px-3 py-1 bg-white/5 rounded text-[10px] font-code-label">PostgreSQL</span>
+</div>
+</div>
+<div class="h-48 bg-surface-container relative overflow-hidden">
+<img alt="Delivery Logistics CRM Dashboard" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7O8tc2XI1nRKH5kabbPErqSC1q8jXJ91KSl8ywkifR5c4kLjrc_2Uz45jX9Zjtv_44KlbOfVfzEOFK51jVzMUWfjaNL9ssOW47EPxrhhbY4lY35r-8kY52vwz-M6J2xBpRv53t5roVFySesnsYSx9IQc9A_NolGy5B5JDhU0AWShElSXmorH0ptnEmWxnQT0nuZJuFD4G5mJnB-xjcI60U4FTgO61MCow8kDETje3_Y_gszY-HogXMS8yW6-iw3mbTvU37RxoHSI"/>
+</div>
+</div>
+<!-- Real Estate -->
+<div class="md:col-span-4 glass-card rounded-2xl overflow-hidden flex flex-col group reveal stagger-2">
+<div class="p-8 space-y-4 flex-1">
+<span class="text-caption font-code-label text-tertiary uppercase tracking-widest">Marketplace</span>
+<h3 class="text-h2 font-h2">MENA Real Estate</h3>
+<p class="text-on-surface-variant text-sm">Property listing platform optimized for the Arabic market with advanced search filters and WhatsApp lead generation.</p>
+</div>
+<div class="h-40 bg-surface-container relative overflow-hidden">
+<img alt="MENA Real Estate Platform" class="w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN3BCYVzgDo4q4nyzgOVKYhGinU8WzJE89gWuDUW66Advt4PRSH17lWjAoz_oYfDw0zmmRWG-kK6_5ygx2CMBPxREuCSBc-9vgXZQ-xsupUw-gW2j0whWa4f3UmC0xSD8p1QaDLo-1x9YzViiKwrELjI-d_C-BbULGdxXO49m0TO6WRcpmks4hu87UIBb9UkavG8H6gaOYeiDwNNiOziFuAuyMe9evnIwnb794nMCd9otR7VuDY8EmFgnUuHWXNPFwpK8S_m2NS2o"/>
+</div>
+</div>
+<!-- Telegram Bots -->
+<div class="md:col-span-4 glass-card rounded-2xl p-8 space-y-6 group reveal stagger-3">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-h2 text-h2">Telegram Automation</h3>
+<p class="text-on-surface-variant text-sm">Advanced bot ecosystem handling 10k+ daily requests with zero downtime and complex state management.</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-white/5 rounded text-[10px] font-code-label">Aiogram</span>
+<span class="px-3 py-1 bg-white/5 rounded text-[10px] font-code-label">Redis</span>
+</div>
+</div>
+<!-- AI Systems -->
+<div class="md:col-span-8 glass-card rounded-2xl overflow-hidden flex flex-col md:flex-row group reveal stagger-4">
+<div class="p-8 space-y-4 flex-1">
+<span class="text-caption font-code-label text-primary uppercase tracking-widest">Innovation</span>
+<h3 class="text-h2 font-h2">AI Intelligence Hub</h3>
+<p class="text-on-surface-variant">Custom LLM integrations for automated customer support and data extraction, utilizing OpenAI and Anthropic APIs.</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-white/5 rounded text-[10px] font-code-label">OpenAI</span>
+<span class="px-3 py-1 bg-white/5 rounded text-[10px] font-code-label">LangChain</span>
+</div>
+</div>
+<div class="w-full md:w-1/2 bg-surface-container relative">
+<img alt="AI Intelligence Hub — Neural Network" class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm-_w5rEtJzRI30DUJ49YF2iAwXcLBF2kEEqZhwORJaMoeHCdK5zboXkJdJg-vnjA-9B5Uwupw-XD7kVGupPUdmyK5v0I6P1jSpdqU6BFPq2toQ4CRt7g8_lyQFqN9e5K_E09N3ZdVQKx5abHalltpPCsfEGYKTliVV56a2oPgbPUi8hOnfm9jcCu14Adf4sH1bBALD4HFRp-wOCwLURn5M5mihLWwqW8z-C8ozMvSQScImMa_cHhv5PITguvvJkAMD29DYM-aRQc"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Work With Me -->
+<section class="py-[120px] px-8 max-w-7xl mx-auto">
+<div class="flex flex-col lg:flex-row gap-16">
+<div class="lg:w-1/3 space-y-6">
+<h2 class="font-h1 text-h1 leading-tight">The <span class="text-primary">Developer</span> Advantage</h2>
+<p class="text-on-surface-variant font-body-lg">Engineering with a business-first mindset. My goal is your ROI.</p>
+<div class="pt-8 border-t border-white/5 space-y-4">
+<div class="flex items-center gap-4">
+<span class="text-tertiary">English</span>
+<div class="flex-1 h-1 bg-white/5 rounded-full"><div class="w-4/5 h-full bg-tertiary rounded-full"></div></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-secondary">Russian</span>
+<div class="flex-1 h-1 bg-white/5 rounded-full"><div class="w-full h-full bg-secondary rounded-full"></div></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-primary">Uzbek</span>
+<div class="flex-1 h-1 bg-white/5 rounded-full"><div class="w-full h-full bg-primary rounded-full"></div></div>
+</div>
+</div>
+</div>
+<div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="p-8 glass-card rounded-2xl space-y-4">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h4 class="font-bold text-lg">Business Mindset</h4>
+<p class="text-on-surface-variant text-sm">I translate business requirements into technical architectures that drive revenue.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl space-y-4">
+<span class="material-symbols-outlined text-tertiary">all_inclusive</span>
+<h4 class="font-bold text-lg">Full-Cycle Dev</h4>
+<p class="text-on-surface-variant text-sm">From initial architecture to final deployment and server maintenance.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl space-y-4">
+<span class="material-symbols-outlined text-secondary">bolt</span>
+<h4 class="font-bold text-lg">Fast Delivery</h4>
+<p class="text-on-surface-variant text-sm">Optimized workflows allow for rapid prototyping and production deployment.</p>
+</div>
+<div class="p-8 glass-card rounded-2xl space-y-4">
+<span class="material-symbols-outlined text-primary">verified</span>
+<h4 class="font-bold text-lg">Clean Code</h4>
+<p class="text-on-surface-variant text-sm">Scalable, documented, and maintainable codebases for long-term stability.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA / Contact Section -->
+<section class="py-[120px] px-8 max-w-7xl mx-auto" id="contact">
+<div class="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-primary-container/20 to-secondary-container/20 border border-white/10 p-12 lg:p-24 text-center">
+<div class="relative z-10 space-y-10">
+<h2 class="font-display-xl text-display-xl max-w-3xl mx-auto">Ready to scale your next big <span class="text-primary">idea?</span></h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">Let's build something exceptional together. Whether you're a startup or an established enterprise, I have the tools to bring your vision to life.</p>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-6 pt-6">
+<a class="w-full sm:w-auto px-12 py-5 bg-primary text-on-primary rounded-2xl font-bold text-lg shadow-[0_10px_30px_rgba(184,195,255,0.3)] hover:-translate-y-1 transition-all text-center" href="https://kwork.ru/user/adizovkamrom" target="_blank" rel="noopener noreferrer">
+                            Hire on Kwork
+                        </a>
+<a class="w-full sm:w-auto px-12 py-5 glass-card rounded-2xl font-bold text-lg hover:bg-white/10 transition-all flex items-center justify-center gap-3" href="https://t.me/aaa17070" target="_blank" rel="noopener noreferrer">
+<span class="material-symbols-outlined">send</span> Telegram Me
+                        </a>
+</div>
+</div>
+<!-- Decorative Glows -->
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary/20 blur-[100px] rounded-full"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-secondary/20 blur-[100px] rounded-full"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-950 border-t border-white/5 py-20 mt-32">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="space-y-4">
+<div class="font-bold text-zinc-200 text-xl">Kamron Adizov</div>
+<p class="font-inter text-zinc-500 text-sm max-w-xs text-center md:text-left">
+                    © 2024 Kamron Adizov. Engineered for performance and architectural stability.
+                </p>
+</div>
+<div class="flex gap-8">
+<a class="text-zinc-500 hover:text-blue-500 transition-colors font-inter text-sm" href="https://github.com/owewfigudbyh" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a class="text-zinc-500 hover:text-blue-500 transition-colors font-inter text-sm" href="https://www.linkedin.com/in/kamron-adizov-96b60a407/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a class="text-zinc-500 hover:text-blue-500 transition-colors font-inter text-sm" href="https://t.me/aaa17070" target="_blank" rel="noopener noreferrer">Telegram</a>
+<a class="text-zinc-500 hover:text-blue-500 transition-colors font-inter text-sm" href="https://kwork.ru/user/adizovkamrom" target="_blank" rel="noopener noreferrer">Kwork</a>
+</div>
+</div>
+</footer>
+<script>
+    // ── Scroll reveal ──────────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // ── Cursor glow ────────────────────────────────────────────
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', e => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top  = e.clientY + 'px';
+    });
+
+    // ── Typing effect for hero subtitle ───────────────────────
+    const phrases = [
+        'Backend / Full Stack Developer',
+        'Python & FastAPI Expert',
+        'Telegram Bot Architect',
+        'CRM & Automation Engineer',
+    ];
+    let pIdx = 0, cIdx = 0, deleting = false;
+    const typingEl = document.getElementById('typing-text');
+    function type() {
+        if (!typingEl) return;
+        const current = phrases[pIdx];
+        typingEl.textContent = deleting ? current.slice(0, cIdx--) : current.slice(0, cIdx++);
+        if (!deleting && cIdx > current.length) {
+            deleting = true;
+            setTimeout(type, 1800);
+            return;
+        }
+        if (deleting && cIdx < 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+        }
+        setTimeout(type, deleting ? 40 : 75);
+    }
+    type();
+
+    // ── Counter animation for stats ───────────────────────────
+    function animateCounter(el, target, suffix) {
+        let current = 0;
+        const step = Math.ceil(target / 60);
+        const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            el.textContent = current + suffix;
+            if (current >= target) clearInterval(timer);
+        }, 25);
+    }
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('[data-count]').forEach(el => {
+                    animateCounter(el, parseInt(el.dataset.count), el.dataset.suffix || '');
+                });
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stats-grid').forEach(el => statsObserver.observe(el));
+</script>
+</body></html>
